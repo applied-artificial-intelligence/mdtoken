@@ -55,9 +55,9 @@ def main() -> None:
         generate_markdown_file(fixture_dir / f"large_{i:02d}.md", 2000)
 
     print(f"Generated fixtures in {fixture_dir}")
-    print(f"  - 10 small files (~500 tokens each)")
-    print(f"  - 10 medium files (~1000 tokens each)")
-    print(f"  - 80 large files (~2000 tokens each)")
+    print("  - 10 small files (~500 tokens each)")
+    print("  - 10 medium files (~1000 tokens each)")
+    print("  - 80 large files (~2000 tokens each)")
 
 
 if __name__ == "__main__":

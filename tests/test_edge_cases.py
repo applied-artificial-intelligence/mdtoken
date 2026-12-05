@@ -8,7 +8,6 @@ import tempfile
 from pathlib import Path
 
 import pytest
-import yaml
 
 from mdtoken.config import Config, ConfigError
 from mdtoken.counter import TokenCounter
@@ -23,9 +22,7 @@ class TestEmptyFiles:
         """Test that empty markdown files are handled correctly."""
         counter = TokenCounter()
 
-        with tempfile.NamedTemporaryFile(
-            mode="w", suffix=".md", delete=False
-        ) as f:
+        with tempfile.NamedTemporaryFile(mode="w", suffix=".md", delete=False) as f:
             # Write nothing - empty file
             temp_path = Path(f.name)
 
@@ -40,9 +37,7 @@ class TestEmptyFiles:
         config = Config(default_limit=100)
         enforcer = LimitEnforcer(config)
 
-        with tempfile.NamedTemporaryFile(
-            mode="w", suffix=".md", delete=False
-        ) as f:
+        with tempfile.NamedTemporaryFile(mode="w", suffix=".md", delete=False) as f:
             temp_path = Path(f.name)
 
         try:
@@ -56,9 +51,7 @@ class TestEmptyFiles:
         """Test files with only whitespace."""
         counter = TokenCounter()
 
-        with tempfile.NamedTemporaryFile(
-            mode="w", suffix=".md", delete=False
-        ) as f:
+        with tempfile.NamedTemporaryFile(mode="w", suffix=".md", delete=False) as f:
             f.write("   \n\n  \t  \n")
             temp_path = Path(f.name)
 
@@ -137,9 +130,7 @@ class TestConfigEdgeCases:
 
     def test_empty_config_file(self):
         """Test that empty config file uses defaults."""
-        with tempfile.NamedTemporaryFile(
-            mode="w", suffix=".yaml", delete=False
-        ) as f:
+        with tempfile.NamedTemporaryFile(mode="w", suffix=".yaml", delete=False) as f:
             # Write empty content
             f.write("")
             temp_path = Path(f.name)
@@ -154,9 +145,7 @@ class TestConfigEdgeCases:
 
     def test_invalid_yaml_syntax(self):
         """Test that invalid YAML raises clear error."""
-        with tempfile.NamedTemporaryFile(
-            mode="w", suffix=".yaml", delete=False
-        ) as f:
+        with tempfile.NamedTemporaryFile(mode="w", suffix=".yaml", delete=False) as f:
             # Write invalid YAML
             f.write("default_limit: 100\n  invalid_indent:\nbad syntax [[[")
             temp_path = Path(f.name)
@@ -169,26 +158,20 @@ class TestConfigEdgeCases:
 
     def test_config_with_non_dict_content(self):
         """Test that config with non-dict content raises error."""
-        with tempfile.NamedTemporaryFile(
-            mode="w", suffix=".yaml", delete=False
-        ) as f:
+        with tempfile.NamedTemporaryFile(mode="w", suffix=".yaml", delete=False) as f:
             # Write YAML list instead of dict
             f.write("- item1\n- item2\n- item3")
             temp_path = Path(f.name)
 
         try:
-            with pytest.raises(
-                ConfigError, match="must contain a YAML dictionary"
-            ):
+            with pytest.raises(ConfigError, match="must contain a YAML dictionary"):
                 Config.from_file(temp_path)
         finally:
             temp_path.unlink()
 
     def test_config_with_invalid_values(self):
         """Test that config with invalid values raises error."""
-        with tempfile.NamedTemporaryFile(
-            mode="w", suffix=".yaml", delete=False
-        ) as f:
+        with tempfile.NamedTemporaryFile(mode="w", suffix=".yaml", delete=False) as f:
             # Write config with negative limit
             f.write("default_limit: -100\n")
             temp_path = Path(f.name)
@@ -210,9 +193,7 @@ class TestLargeFiles:
         # Create a large file (aim for >1MB, but accept large file for testing)
         large_content = "# Large Document\n\n" + ("Test sentence. " * 100000)
 
-        with tempfile.NamedTemporaryFile(
-            mode="w", suffix=".md", delete=False
-        ) as f:
+        with tempfile.NamedTemporaryFile(mode="w", suffix=".md", delete=False) as f:
             f.write(large_content)
             temp_path = Path(f.name)
 
@@ -234,9 +215,7 @@ class TestLargeFiles:
         # Create file with very long line (no newlines)
         long_line = "word " * 10000
 
-        with tempfile.NamedTemporaryFile(
-            mode="w", suffix=".md", delete=False
-        ) as f:
+        with tempfile.NamedTemporaryFile(mode="w", suffix=".md", delete=False) as f:
             f.write(long_line)
             temp_path = Path(f.name)
 
@@ -362,9 +341,7 @@ class TestBoundaryConditions:
         config = Config(default_limit=10)
         enforcer = LimitEnforcer(config)
 
-        with tempfile.NamedTemporaryFile(
-            mode="w", suffix=".md", delete=False
-        ) as f:
+        with tempfile.NamedTemporaryFile(mode="w", suffix=".md", delete=False) as f:
             # "Hello, world!" is exactly 4 tokens
             # We need exactly 10 tokens
             f.write("Hello, world! Hello, world! Test.")  # ~10 tokens
@@ -383,9 +360,7 @@ class TestBoundaryConditions:
         config = Config(default_limit=5)
         enforcer = LimitEnforcer(config)
 
-        with tempfile.NamedTemporaryFile(
-            mode="w", suffix=".md", delete=False
-        ) as f:
+        with tempfile.NamedTemporaryFile(mode="w", suffix=".md", delete=False) as f:
             # Create content that's just over the limit
             f.write("One two three four five six")
             temp_path = Path(f.name)
@@ -423,9 +398,7 @@ def example():
 ```
 """
 
-        with tempfile.NamedTemporaryFile(
-            mode="w", suffix=".md", delete=False
-        ) as f:
+        with tempfile.NamedTemporaryFile(mode="w", suffix=".md", delete=False) as f:
             f.write(markdown)
             temp_path = Path(f.name)
 
@@ -445,9 +418,7 @@ def example():
 | Data 1   | Data 2   |
 """
 
-        with tempfile.NamedTemporaryFile(
-            mode="w", suffix=".md", delete=False
-        ) as f:
+        with tempfile.NamedTemporaryFile(mode="w", suffix=".md", delete=False) as f:
             f.write(markdown)
             temp_path = Path(f.name)
 
@@ -466,9 +437,7 @@ def example():
 ![Image alt](image.png)
 """
 
-        with tempfile.NamedTemporaryFile(
-            mode="w", suffix=".md", delete=False
-        ) as f:
+        with tempfile.NamedTemporaryFile(mode="w", suffix=".md", delete=False) as f:
             f.write(markdown)
             temp_path = Path(f.name)
 

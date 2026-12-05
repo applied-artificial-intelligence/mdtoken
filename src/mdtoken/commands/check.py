@@ -1,7 +1,7 @@
 """Check command implementation."""
 
 from pathlib import Path
-from typing import List, Optional
+from typing import Optional
 
 from mdtoken.config import Config, ConfigError
 from mdtoken.enforcer import LimitEnforcer
@@ -9,7 +9,7 @@ from mdtoken.reporter import Reporter
 
 
 def check_files(
-    files: Optional[List[str]] = None,
+    files: Optional[list[str]] = None,
     config_path: str = ".mdtokenrc.yaml",
     dry_run: bool = False,
     verbose: bool = False,
