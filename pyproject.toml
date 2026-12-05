@@ -4,16 +4,16 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mdtoken"
-version = "1.0.0"
+version = "1.0.1"
 description = "Pre-commit hook to enforce token count limits on markdown files"
 readme = "README.md"
 requires-python = ">=3.8"
 license = {text = "MIT"}
 authors = [
-    {name = "Stefan Rummer", email = "stefan@example.com"}
+    {name = "Stefan Jansen"}
 ]
 maintainers = [
-    {name = "Stefan Rummer", email = "stefan@example.com"}
+    {name = "Stefan Jansen"}
 ]
 keywords = [
     "markdown",
@@ -59,10 +59,10 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/stefanrmmr/mdtoken"
-Repository = "https://github.com/stefanrmmr/mdtoken"
-Issues = "https://github.com/stefanrmmr/mdtoken/issues"
-Documentation = "https://github.com/stefanrmmr/mdtoken#readme"
+Homepage = "https://github.com/applied-artificial-intelligence/mdtoken"
+Repository = "https://github.com/applied-artificial-intelligence/mdtoken"
+Issues = "https://github.com/applied-artificial-intelligence/mdtoken/issues"
+Documentation = "https://github.com/applied-artificial-intelligence/mdtoken#readme"
 
 [project.scripts]
 mdtoken = "mdtoken.cli:main"
