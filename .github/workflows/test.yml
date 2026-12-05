@@ -9,11 +9,12 @@ on:
 jobs:
   test:
     name: Test Python ${{ matrix.python-version }}
-    runs-on: ubuntu-latest
+    # ubuntu-latest (26.04) no longer offers Python 3.9 through setup-python.
+    runs-on: ubuntu-22.04
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.8", "3.9", "3.10", "3.11", "3.12"]
+        python-version: ["3.9", "3.10", "3.11", "3.12", "3.13"]
 
     steps:
     - uses: actions/checkout@v4
@@ -70,6 +71,24 @@ jobs:
     - name: Lint with ruff
       run: |
         ruff check src/ tests/
+
+  wheel:
+    name: Built wheel runs
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Set up Python 3.12
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+
+    - name: Build the wheel and run its CLI in a fresh virtualenv
+      run: |
+        python -m pip install --upgrade pip build
+        python -m build --wheel --outdir dist
+        scripts/smoke_wheel.sh dist/*.whl
 
   type-check:
     name: Type Check with mypy

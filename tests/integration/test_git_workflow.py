@@ -5,8 +5,6 @@ to verify that the pre-commit hook works correctly in practice.
 """
 
 import subprocess
-import tempfile
-from pathlib import Path
 
 import pytest
 
@@ -27,9 +25,7 @@ class TestGitWorkflowIntegration:
         repo_path.mkdir()
 
         # Initialize git repository
-        subprocess.run(
-            ["git", "init"], cwd=repo_path, check=True, capture_output=True
-        )
+        subprocess.run(["git", "init"], cwd=repo_path, check=True, capture_output=True)
 
         # Configure git user
         subprocess.run(
@@ -62,9 +58,7 @@ fail_on_exceed: true
         readme_path.write_text("# Test Project\n\nThis is a test.")
 
         # Stage the files
-        subprocess.run(
-            ["git", "add", "."], cwd=git_repo, check=True, capture_output=True
-        )
+        subprocess.run(["git", "add", "."], cwd=git_repo, check=True, capture_output=True)
 
         # Run mdtoken check manually (simulating pre-commit)
         result = subprocess.run(
@@ -90,14 +84,10 @@ fail_on_exceed: true
 
         # Create a markdown file that exceeds the limit
         readme_path = git_repo / "README.md"
-        readme_path.write_text(
-            "# Test Project\n\n" + "This is a long document. " * 50
-        )
+        readme_path.write_text("# Test Project\n\n" + "This is a long document. " * 50)
 
         # Stage the files
-        subprocess.run(
-            ["git", "add", "."], cwd=git_repo, check=True, capture_output=True
-        )
+        subprocess.run(["git", "add", "."], cwd=git_repo, check=True, capture_output=True)
 
         # Run mdtoken check manually (simulating pre-commit)
         result = subprocess.run(
@@ -124,9 +114,7 @@ fail_on_exceed: true
 
         # Create a markdown file that exceeds the limit
         readme_path = git_repo / "README.md"
-        readme_path.write_text(
-            "# Test Project\n\n" + "This is a long document. " * 50
-        )
+        readme_path.write_text("# Test Project\n\n" + "This is a long document. " * 50)
 
         # Run mdtoken check in dry-run mode
         result = subprocess.run(
@@ -337,9 +325,7 @@ class TestGitWorkflowEdgeCases:
         repo_path = tmp_path / "test_repo"
         repo_path.mkdir()
 
-        subprocess.run(
-            ["git", "init"], cwd=repo_path, check=True, capture_output=True
-        )
+        subprocess.run(["git", "init"], cwd=repo_path, check=True, capture_output=True)
         subprocess.run(
             ["git", "config", "user.email", "test@example.com"],
             cwd=repo_path,

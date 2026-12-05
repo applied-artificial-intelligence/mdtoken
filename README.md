@@ -505,7 +505,7 @@ MIT License - See [LICENSE](LICENSE) file for details.
 
 ## Author
 
-Stefan Rummer ([@stefanrmmr](https://github.com/stefanrmmr))
+Stefan Jansen ([stefan-jansen](https://github.com/stefan-jansen))
 
 ## Acknowledgments
 

@@ -22,9 +22,7 @@ class TestPerformanceBenchmarks:
         """Create config for performance testing."""
         return Config(default_limit=10000)  # High limit to avoid violations
 
-    def test_benchmark_5_files_under_500ms(
-        self, perf_fixtures_dir: Path, config: Config
-    ) -> None:
+    def test_benchmark_5_files_under_500ms(self, perf_fixtures_dir: Path, config: Config) -> None:
         """Benchmark: 5 files should complete in < 500ms.
 
         Acceptance criterion: Process 5 markdown files in under 500ms.
@@ -45,15 +43,11 @@ class TestPerformanceBenchmarks:
         assert result.total_files == 5
 
         # Performance assertion
-        assert (
-            duration_ms < 500
-        ), f"Processing 5 files took {duration_ms:.1f}ms (target: < 500ms)"
+        assert duration_ms < 500, f"Processing 5 files took {duration_ms:.1f}ms (target: < 500ms)"
 
         print(f"\n✅ 5 files processed in {duration_ms:.1f}ms (target: < 500ms)")
 
-    def test_benchmark_10_files_under_1000ms(
-        self, perf_fixtures_dir: Path, config: Config
-    ) -> None:
+    def test_benchmark_10_files_under_1000ms(self, perf_fixtures_dir: Path, config: Config) -> None:
         """Benchmark: 10 files should complete in < 1000ms.
 
         Acceptance criterion: Process 10 markdown files in under 1 second.
@@ -114,9 +108,7 @@ class TestPerformanceBenchmarks:
 
         print(f"\n✅ 100 files processed in {duration_ms:.1f}ms (target: < 5000ms)")
 
-    def test_token_counting_performance(
-        self, perf_fixtures_dir: Path, config: Config
-    ) -> None:
+    def test_token_counting_performance(self, perf_fixtures_dir: Path, config: Config) -> None:
         """Verify token counting performance on individual files."""
         from mdtoken.counter import TokenCounter
 
@@ -143,9 +135,7 @@ class TestPerformanceBenchmarks:
             f"(~{token_count} tokens, target: < 10ms)"
         )
 
-    def test_performance_scaling(
-        self, perf_fixtures_dir: Path, config: Config
-    ) -> None:
+    def test_performance_scaling(self, perf_fixtures_dir: Path, config: Config) -> None:
         """Verify performance scales linearly with file count."""
         enforcer = LimitEnforcer(config)
 
@@ -165,8 +155,7 @@ class TestPerformanceBenchmarks:
 
             assert result.passed, f"Files should pass for size {size}"
             print(
-                f"  {size:3d} files: {duration_ms:6.1f}ms "
-                f"({duration_ms/size:.2f}ms per file)"
+                f"  {size:3d} files: {duration_ms:6.1f}ms " f"({duration_ms/size:.2f}ms per file)"
             )
 
         # Verify roughly linear scaling (time per file should be consistent)

@@ -2,7 +2,7 @@
 
 from dataclasses import dataclass
 from pathlib import Path
-from typing import List, Optional
+from typing import Optional
 
 from mdtoken.config import Config
 from mdtoken.counter import TokenCounter
@@ -57,7 +57,7 @@ class EnforcementResult:
     passed: bool
     total_files: int
     total_tokens: int
-    violations: List[Violation]
+    violations: list[Violation]
     total_limit_exceeded: bool = False
 
     @property
@@ -93,7 +93,7 @@ class LimitEnforcer:
         self.matcher = matcher or FileMatcher(config)
 
     def check_files(
-        self, patterns: Optional[List[str]] = None, check_files: Optional[List[Path]] = None
+        self, patterns: Optional[list[str]] = None, check_files: Optional[list[Path]] = None
     ) -> EnforcementResult:
         """Check files against token limits.
 
@@ -109,7 +109,7 @@ class LimitEnforcer:
             patterns=patterns, check_files=check_files
         )
 
-        violations: List[Violation] = []
+        violations: list[Violation] = []
         total_tokens = 0
 
         # Check each file
@@ -150,7 +150,7 @@ class LimitEnforcer:
             total_limit_exceeded=total_limit_exceeded,
         )
 
-    def get_suggestions(self, violation: Violation) -> List[str]:
+    def get_suggestions(self, violation: Violation) -> list[str]:
         """Generate actionable suggestions for fixing a violation.
 
         Args:

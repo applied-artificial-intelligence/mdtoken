@@ -1,7 +1,7 @@
 """Configuration loading and validation for mdtoken."""
 
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Optional
 
 import yaml
 
@@ -38,7 +38,7 @@ class Config:
     }
 
     # Default configuration values
-    DEFAULT_CONFIG = {
+    DEFAULT_CONFIG: dict[str, Any] = {
         "default_limit": 4000,
         "limits": {},
         "exclude": [
@@ -58,8 +58,8 @@ class Config:
     def __init__(
         self,
         default_limit: int = 4000,
-        limits: Optional[Dict[str, int]] = None,
-        exclude: Optional[List[str]] = None,
+        limits: Optional[dict[str, int]] = None,
+        exclude: Optional[list[str]] = None,
         total_limit: Optional[int] = None,
         fail_on_exceed: bool = True,
         encoding: Optional[str] = None,
@@ -79,7 +79,7 @@ class Config:
         """
         self.default_limit = default_limit
         self.limits = limits or {}
-        self.exclude = exclude or self.DEFAULT_CONFIG["exclude"].copy()  # type: ignore
+        self.exclude = exclude or self.DEFAULT_CONFIG["exclude"].copy()
         self.total_limit = total_limit
         self.fail_on_exceed = fail_on_exceed
 
@@ -90,7 +90,7 @@ class Config:
             # Translate model to encoding
             self.encoding = self._resolve_model_encoding(model)
         else:
-            self.encoding = self.DEFAULT_CONFIG["encoding"]  # type: ignore
+            self.encoding = self.DEFAULT_CONFIG["encoding"]
 
         self._validate()
 
@@ -151,9 +151,7 @@ class Config:
             )
 
         if not isinstance(self.encoding, str) or not self.encoding:
-            raise ConfigError(
-                f"encoding must be a non-empty string, got: {self.encoding}"
-            )
+            raise ConfigError(f"encoding must be a non-empty string, got: {self.encoding}")
 
     @classmethod
     def from_file(cls, config_path: Optional[Path] = None) -> "Config":
@@ -246,7 +244,7 @@ class Config:
         # Fall back to default
         return self.default_limit
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         """Convert configuration to dictionary.
 
         Returns:

@@ -10,7 +10,7 @@ from mdtoken.__version__ import __version__
 @click.group(invoke_without_command=True)
 @click.option("--version", is_flag=True, help="Show version and exit")
 @click.pass_context
-def main(ctx, version):
+def main(ctx: click.Context, version: bool) -> None:
     """
     mdtoken - Markdown Token Limit Pre-commit Hook
 
@@ -33,7 +33,7 @@ def main(ctx, version):
 @click.option("--config", default=".mdtokenrc.yaml", help="Path to configuration file")
 @click.option("--dry-run", is_flag=True, help="Check files without failing on violations")
 @click.option("--verbose", "-v", is_flag=True, help="Show detailed suggestions for violations")
-def check(files, config, dry_run, verbose):
+def check(files: tuple[str, ...], config: str, dry_run: bool, verbose: bool) -> None:
     """Check markdown files against token count limits.
 
     FILES: Markdown files to check. If none provided, uses glob patterns from config.

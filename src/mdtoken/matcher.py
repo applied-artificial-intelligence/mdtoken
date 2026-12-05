@@ -2,7 +2,7 @@
 
 from fnmatch import fnmatch
 from pathlib import Path
-from typing import List, Tuple
+from typing import Optional
 
 from mdtoken.config import Config
 
@@ -15,7 +15,7 @@ class FileMatcher:
         root: Root directory for file discovery
     """
 
-    def __init__(self, config: Config, root: Path = None) -> None:
+    def __init__(self, config: Config, root: Optional[Path] = None) -> None:
         """Initialize file matcher.
 
         Args:
@@ -68,8 +68,10 @@ class FileMatcher:
         return False
 
     def find_markdown_files(
-        self, patterns: List[str] = None, check_files: List[Path] = None
-    ) -> List[Tuple[Path, int]]:
+        self,
+        patterns: Optional[list[str]] = None,
+        check_files: Optional[list[Path]] = None,
+    ) -> list[tuple[Path, int]]:
         """Find markdown files matching patterns.
 
         Args:
@@ -82,7 +84,7 @@ class FileMatcher:
         if patterns is None:
             patterns = ["**/*.md"]
 
-        results: List[Tuple[Path, int]] = []
+        results: list[tuple[Path, int]] = []
 
         # If specific files provided (pre-commit mode), check only those
         if check_files:

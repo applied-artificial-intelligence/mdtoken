@@ -1,7 +1,7 @@
 """Reporting and output formatting for mdtoken."""
 
 import sys
-from typing import TextIO
+from typing import Optional, TextIO
 
 from mdtoken.enforcer import EnforcementResult, LimitEnforcer, Violation
 
@@ -25,8 +25,8 @@ class Reporter:
 
     def __init__(
         self,
-        enforcer: LimitEnforcer = None,
-        output: TextIO = None,
+        enforcer: Optional[LimitEnforcer] = None,
+        output: Optional[TextIO] = None,
         use_color: bool = True,
     ) -> None:
         """Initialize reporter.
